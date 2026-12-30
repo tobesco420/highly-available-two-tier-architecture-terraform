@@ -22,6 +22,8 @@
 - [Infrastructure as Code with Terraform](#infrastructure-as-code-with-terraform)
 - [Deployment and Testing](#deployment-and-testing)
 - [Project Structure](#project-structure)
+- [Deployment Instructions](#deployment-instructions)
+- [Current Limitations](#current-limitations)
 - [Challenges and Lessons Learned](#challenges-and-lessons-learned)
 - [Future Improvements](#future-improvements)
 - [Cleanup](#cleanup)

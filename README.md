@@ -275,6 +275,91 @@ The Terraform configuration is organised into the following files:
 
 ![VPC Flow Logs](images/vpc-flow-logs.png)
 
+## Deployment Instructions
+
+The following instructions explain how to set up and deploy this infrastructure in your own AWS account.
+
+### Prerequisites
+
+Before getting started, ensure you have:
+
+An active AWS account.
+AWS CLI installed and configured.
+Terraform installed.
+Git installed.
+Basic familiarity with AWS and Terraform.
+1. Clone the Repository
+
+Clone the repository to your local machine:
+```
+git clone https://github.com/https://github.com/tobesco420/highly-available-two-tier-architecture-terraform.git/highly-available-two-tier-architecture-terraform.git
+```
+Navigate into the project directory:
+```
+cd highly-available-two-tier-architecture-terraform
+```
+2. Configure AWS Credentials
+
+Configure your AWS CLI credentials using:
+```
+aws configure
+```
+Provide your AWS access key, secret access key, preferred region (us-east-1), and output format.
+
+Ensure that the configured IAM identity has the necessary permissions to create and manage the AWS resources defined in the Terraform configuration.
+
+3. Configure Terraform Variables
+
+Review variables.tf to understand the input variables required by the configuration.
+
+Create a terraform.tfvars file in the project directory and provide appropriate values for the declared variables.
+
+Note: The terraform.tfvars file is excluded from version control. Do not commit AWS credentials, secrets, or other sensitive information.
+
+4. Initialise Terraform
+
+Download the required provider plugins and initialise the working directory:
+```
+terraform init
+```
+5. Validate the Configuration
+
+Check the Terraform configuration for syntax and structural errors:
+```
+terraform validate
+```
+6. Review the Execution Plan
+
+Preview the infrastructure changes Terraform intends to make:
+```
+terraform plan
+```
+Review the proposed resources and estimated changes before proceeding.
+
+7. Deploy the Infrastructure
+
+Apply the configuration:
+```
+terraform apply
+```
+Review the proposed changes and confirm the deployment when prompted.
+
+8. Access the Application
+
+After deployment, retrieve the Application Load Balancer DNS name from the Terraform outputs:
+```
+terraform output
+```
+Open the ALB DNS address in a web browser using HTTP.
+
+Repeated requests should return responses from the two application servers.
+
+9. Clean Up
+
+When you no longer need the infrastructure, follow the cleanup instructions provided in the Cleanup section.
+
+Important: AWS resources created through this project may incur charges. Review the resources and their associated costs before deployment.
+
 ## Challenges and Lessons Learned
 
 Building this architecture gave me a better understanding of how different AWS networking components work together.
@@ -309,4 +394,14 @@ This removes the AWS resources managed by the Terraform configuration and helps 
 
 Important: Before running terraform destroy, ensure you’re using the correct project directory and AWS account. It will delete the infrastructure managed by this Terraform configuration.
 
+## Current Limitations
+
+Although the project demonstrates a multi-AZ application architecture, there are some limitations in the current implementation.
+
+The NAT layer uses a single NAT instance, making it a potential single point of failure for outbound internet connectivity.
+The application tier does not currently have a database integration.
+HTTPS has not been configured on the Application Load Balancer.
+The S3 Gateway Endpoint was deployed, but application-level connectivity through the endpoint was not tested.
+Auto Scaling has not been implemented.
+These are areas I intend to revisit as I expand my knowledge of AWS networking, compute, databases, and infrastructure automation.
 
